@@ -1,0 +1,332 @@
+
+/* =====================================
+   TASK 1: FONT STACKS
+   ===================================== */
+
+/* Three different font stacks with different generic families */
+
+.sans {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    /* Answer: Sans-serif font stack */
+}
+
+.serif {
+    font-family: Georgia, "Times New Roman", serif;
+    /* Answer: Serif font stack */
+}
+
+.mono {
+    font-family: "Courier New", Consolas, monospace;
+    /* Answer: Monospace font stack */
+}
+
+
+/* =====================================
+   TASK 2: GOOGLE FONTS AND VARIABLES
+   ===================================== */
+
+:root {
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-body: "Poppins", Arial, sans-serif;
+    /* Answer: CSS variables store reusable font families */
+}
+
+body {
+    font-family: var(--font-body);
+    /* Answer: Poppins is used for body text */
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    /* Answer: Playfair Display is used for headings */
+}
+
+
+/* =====================================
+   GENERAL STYLING
+   ===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f8;
+    color: #333333;
+}
+
+header {
+    text-align: center;
+    background-color: #e5e1f5;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+main {
+    max-width: 1000px;
+    margin: 20px auto;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    color: #65459a;
+    border-bottom: 2px solid #d8c9ed;
+    padding-bottom: 8px;
+}
+
+
+/* =====================================
+   TASK 3: UNITS
+   ===================================== */
+
+.parent-size {
+    font-size: 20px;
+    /* Answer: Parent font size = 20px */
+}
+
+.em-size {
+    font-size: 1.5em;
+    /* Answer: 1.5em = 30px (1.5 x 20px) */
+}
+
+.rem-size {
+    font-size: 1.5rem;
+    /* Answer: 1.5rem = 24px (1.5 x 16px root size) */
+}
+
+.nested-size {
+    font-size: 1.5em;
+    /* Answer: Nested size = 30px (1.5 x 20px) */
+}
+
+.nested-size p {
+    font-size: 1.5em;
+    /* Answer: Nested paragraph = 45px (1.5 x 30px) */
+}
+
+
+/* =====================================
+   TASK 4: TYPE SCALE AND READABILITY
+   ===================================== */
+
+.scale-h1 {
+    font-size: 2.5rem;
+    /* Answer: H1 = 2.5rem */
+}
+
+.scale-h2 {
+    font-size: 2rem;
+    /* Answer: H2 = 2rem */
+}
+
+.scale-h3 {
+    font-size: 1.5rem;
+    /* Answer: H3 = 1.5rem */
+}
+
+.scale-h4 {
+    font-size: 1.25rem;
+    /* Answer: H4 = 1.25rem */
+}
+
+section p {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 65ch;
+    /* Answer: 1rem font, 1.6 line-height and 65ch width */
+}
+
+/* Experiment: Try this line and observe the problem */
+/* line-height: 1.6px; */
+
+/* Answer: 1.6px makes lines too close and difficult to read */
+
+
+/* =====================================
+   TASK 5: TEXT PROPERTIES
+   ===================================== */
+
+.card {
+    background-color: #f1edfa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.card-title {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 2px 2px 4px #aaaaaa;
+    /* Answer: Uppercase, spacing, bold, center and shadow */
+}
+
+.subtitle {
+    font-style: italic;
+    text-align: center;
+    /* Answer: Italic subtitle */
+}
+
+.indent {
+    text-indent: 2rem;
+    /* Answer: First line starts with 2rem indentation */
+}
+
+.weight-300 {
+    font-weight: 300;
+    /* Answer: Light font weight */
+}
+
+.weight-400 {
+    font-weight: 400;
+    /* Answer: Normal font weight */
+}
+
+.weight-600 {
+    font-weight: 600;
+    /* Answer: Semi-bold font weight */
+}
+
+.weight-700 {
+    font-weight: 700;
+    /* Answer: Bold font weight */
+}
+
+
+/* =====================================
+   TASK 6: LINK STATES
+   ===================================== */
+
+/* Wrong order experiment:
+a:hover {
+    color: red;
+}
+a:visited {
+    color: purple;
+}
+*/
+
+/* Correct order: LVHFA */
+
+a:link {
+    color: blue;
+    /* Answer: Unvisited link */
+}
+
+a:visited {
+    color: purple;
+    /* Answer: Visited link */
+}
+
+a:hover {
+    color: red;
+    /* Answer: Mouse hover */
+}
+
+a:focus {
+    color: green;
+    outline: 2px solid orange;
+    /* Answer: Keyboard focus */
+}
+
+a:active {
+    color: darkorange;
+    /* Answer: Link while clicking */
+}
+
+/* Answer: Order matters because these pseudo-classes have
+the same specificity. Later matching rules can override earlier ones. */
+
+
+/* =====================================
+   TASK 7: FORM TYPOGRAPHY
+   ===================================== */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 450px;
+}
+
+input,
+textarea,
+select,
+button {
+    font: inherit;
+    /* Answer: Controls inherit the body font */
+}
+
+input,
+textarea,
+select {
+    padding: 10px;
+    border: 1px solid #bbbbbb;
+    border-radius: 5px;
+}
+
+input::placeholder {
+    color: #888888;
+    font-style: italic;
+    /* Answer: Placeholder styling */
+}
+
+button {
+    background-color: #65459a;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #49316f;
+}
+
+
+/* =====================================
+   TASK 8: DEBUG CHALLENGE
+   ===================================== */
+
+/* Mistake 1: Poppins sans-serif needs a comma and fallback.
+   Mistake 2: font-size needs a unit such as px.
+   Mistake 3: line-height should be unitless 1.6, not 1.6px.
+   Mistake 4: font-weight should not have px.
+   Mistake 5: capital is invalid; use capitalize.
+   Mistake 6: 1.2 rem has an unwanted space; use 1.2rem.
+   Mistake 7: letter-spacing needs a unit such as px. */
+
+.debug-text {
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 2px;
+    /* Answer: All paragraph properties corrected */
+}
+
+.debug-heading {
+    font-weight: 800;
+    text-transform: capitalize;
+    /* Answer: Corrected heading properties */
+}
+
+/* =====================================
+   FOOTER
+   ===================================== */
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #e5e1f5;
+    border-radius: 10px;
+}
